@@ -1,24 +1,38 @@
-# Simulate bio-computing tasks
+# Simulate biological growth over time
 
-def run_bio_computational_task(task_name, data):
+
+def simulate_growth(initial_population, growth_rate, generations):
     """
-    Simulates the interaction of a bio-digital hybrid system to perform a computational task.
-    This example is a placeholder for actual bio-computing tasks.
+    Return the population after each generation using exponential growth.
 
     Args:
-    - task_name (str): The name of the computational task.
-    - data (dict): A dictionary containing the necessary data for the task.
-
-    Returns:
-    - result (str): The result of the computational task.
+        initial_population (int | float): Starting population.
+        growth_rate (float): Fractional growth per generation.
+        generations (int): Number of generations to simulate.
     """
-    if task_name == "process_nutrients":
-        # Simulate processing of nutrients
-        if "Nutrients" in data:
-            return f"Processed {data['Nutrients']} for energy."
-    return "Task not recognized."
+    if initial_population < 0:
+        raise ValueError("initial_population cannot be negative")
+    if growth_rate < -1:
+        raise ValueError("growth_rate cannot be less than -1")
+    if not isinstance(generations, int) or isinstance(generations, bool):
+        raise TypeError("generations must be an integer")
+    if generations < 0:
+        raise ValueError("generations cannot be negative")
+
+    population = initial_population
+    history = [population]
+    for _ in range(generations):
+        population *= 1 + growth_rate
+        history.append(population)
+    return history
+
+
+def run_bio_computational_task(task_name, data):
+    """Backward-compatible entry point for earlier versions."""
+    from .bio_computing import run_bio_computational_task as run_task
+
+    return run_task(task_name, data)
+
 
 if __name__ == "__main__":
-    # Example bio-computational task
-    result = run_bio_computational_task("process_nutrients", {"Nutrients": "Glucose"})
-    print(f"Computation Result: {result}")
+    print(f"Growth History: {simulate_growth(10, 0.2, 5)}")
